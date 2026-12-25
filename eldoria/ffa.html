@@ -1,0 +1,15 @@
+<!DOCTYPE html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no"><title>Eldoria: Group Deathmatch</title>
+<style>@font-face{font-family:H;src:url(fonts/PressStart2P.woff2)}@font-face{font-family:B;src:url(fonts/PixelifySans.woff2)}
+body{margin:0;background:#050805;color:#f1e8d0;font:16px B,sans-serif;text-align:center}h1{font:20px H,monospace;color:#ffe28a}
+button,input,select{font:inherit;color:#fff3c4;background:#1c2a1c;border:3px solid #c6a45b;padding:10px;margin:4px}
+canvas{width:min(100%,800px,120vh);image-rendering:pixelated}#game button{min-width:52px;touch-action:none;user-select:none}[hidden]{display:none!important}#px-scene{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;image-rendering:pixelated;z-index:-1}#menu.hide #px-scene{display:none}.panel{max-width:560px;margin:12px auto;padding:12px;background:rgba(16,24,16,.92);border:3px solid #c6a45b}.row{display:flex;justify-content:space-between;align-items:center;gap:8px}</style>
+<body><div id="menu"><div id="home" class="panel"><h1>ARENA</h1><p id="net">Connecting</p>
+<input id="name" maxlength="12" value="Player" aria-label="Name"><select id="cls" aria-label="Class"><option value="warrior">Warrior</option><option value="mage">Mage</option><option value="ranger">Ranger</option></select>
+<div><select id="mode" aria-label="Mode"><option value="ffa">Free for all</option><option value="team">Team vs Team</option><option value="8v8">8 vs 8</option></select><select id="max" aria-label="Players"><option value="0">Max players</option><option>4</option><option>8</option><option>16</option></select><select id="mins" aria-label="Length"><option value="5">5 min</option><option value="3">3 min</option></select><label><input type="checkbox" id="private">Private</label></div>
+<button id="quick">Quick Match</button><button id="create">Create Room</button><div><input id="code" maxlength="4" placeholder="CODE" aria-label="Room code"><button id="join">Join</button></div>
+<h3>Open rooms</h3><select id="filter" aria-label="Filter"><option value="">All modes</option><option value="ffa">Free for all</option><option value="team">Team vs Team</option><option value="8v8">8 vs 8</option></select><div id="rooms"></div>
+<a href="index.html" style="color:#ffe28a">Back (local, training and 1v1 are under Arena PvP)</a></div>
+<div id="lobby" class="panel" hidden><h1 id="rc"></h1><p id="info"></p><div id="list"></div><button id="start">Start match</button><button id="team">Switch team</button><button id="invite">Copy invite link</button><button id="leave">Leave</button></div></div>
+<div id="game" hidden><canvas id="cv" width="800" height="480"></canvas><div id="pad"></div><p>Move: WASD. Attack: J. Skill: K. Ultimate: L. Dash: Shift.</p></div><p id="msg"></p>
+<script src="js/server-url.js"></script>
+<script src="js/arena/sim.js"></script><script src="js/ffa.js"></script><script src="js/ui/menu-scene.js"></script><script src="js/ui/music.js"></script></body></html>

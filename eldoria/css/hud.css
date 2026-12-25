@@ -1,0 +1,25 @@
+/* Top-right Quick HUD Bar */
+#hud-bar{position:absolute;top:8px;right:210px;display:none;gap:5px;z-index:6;flex-wrap:wrap;justify-content:flex-end}
+#hud-bar.show{display:flex}
+.hbtn{padding:4px 8px;font-size:11px;background:rgba(15,21,15,.88);border:1px solid rgba(198,164,91,.52);border-radius:4px;color:var(--gold2);letter-spacing:.04em}
+.hbtn.active-pad{background:linear-gradient(#5e4e24,#332a12);border-color:var(--gold2)}
+@media (min-width:1100px){#hud-bar{right:262px}}
+
+/* One gameplay entry point, clear navigation lives in the paused hub. */
+#hud-bar{top:8px;right:210px;max-width:none;flex-wrap:nowrap}
+#btn-hub{display:block!important;min-height:40px;min-width:82px;font-size:13px;padding:8px 14px;touch-action:manipulation}
+#legacy-hud-actions{display:none!important}
+#m-tabs .tab{display:none}
+#m-tabs .tab.on,#m-tabs .hub-back{display:inline-block;min-height:36px}
+.hub-view #m-tabs .tab.on:not(.hub-back){display:none}
+.hub-title{margin:4px 0 16px}.hub-title h2{color:var(--gold2);margin:0 0 6px}.hub-title p{color:#c6cbbd}
+.hub-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.hub-tile{min-height:76px;text-align:start;padding:13px;background:linear-gradient(135deg,#283627,#172117);border:1px solid #73643f;border-radius:8px}
+.hub-tile span{display:block;font-size:17px;color:#ffe4a2;margin-bottom:6px}.hub-tile small{font-size:12px;color:#c2ccba}
+.hub-tools{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}.hub-tools button{min-height:42px;padding:9px 14px}
+@media(min-width:1100px){#hud-bar{right:262px}}
+@media(max-width:760px){#hud-bar{top:7px;right:24%;max-width:none}.hub-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.hub-tile{min-height:68px;padding:10px}.hub-tile span{font-size:15px}}
+
+/* Zoom sits beside Menu, never in the middle of the play field. */
+#btn-z{min-height:40px;min-width:62px;padding:8px 12px;font-size:13px;touch-action:manipulation}
+@media(max-width:900px){#btn-z{min-height:38px;min-width:58px;padding:7px 9px}#hud-bar{gap:5px}}

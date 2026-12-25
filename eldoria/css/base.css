@@ -1,0 +1,13 @@
+:root{
+  --bg:#0b0f0c;--panel:#182119;--panel2:#222e23;--gold:#c6a45b;--gold2:#ebd089;
+  --text:#f2edd9;--muted:#a8a48e;--danger:#c44d3f;--ok:#5ca864;--arcane:#5e7ce2;
+  --serif:"Cinzel","Cormorant Garamond",Georgia,"Times New Roman",serif;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;-webkit-touch-callout:none;overscroll-behavior:none;background:var(--bg);color:var(--text);font-family:var(--serif);overflow:hidden;-webkit-user-select:none;user-select:none;touch-action:none}
+#wrap{position:relative;height:100%;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at center,#162016 0%,#070907 100%)}
+#stage{position:relative;width:100%;height:100%;overflow:hidden}
+canvas{width:100%;height:100%;display:block;background:#090d09;touch-action:none;cursor:crosshair}

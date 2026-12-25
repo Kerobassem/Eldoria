@@ -1,0 +1,9 @@
+{
+  "name": "eldoria-arena",
+  "version": "1.0.0",
+  "description": "Eldoria static host + Arena PvP WebSocket server",
+  "main": "server/arena-server.js",
+  "scripts": {"start": "node server/arena-server.js"},
+  "dependencies": {"ws": "^8.18.0"},
+  "engines": {"node": ">=16"}
+}

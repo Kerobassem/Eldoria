@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#0b0f0c">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<meta name="description" content="Eldoria: The Heart Crystal. A free browser action RPG across ten realms, with three hero classes, Normal and Insane adventures, Arabic and English, and touch controls.">
+<meta property="og:title" content="Eldoria: The Heart Crystal">
+<meta property="og:description" content="Explore ten realms, master swords, bows or magic, and restore the crystals. Play in your browser with mouse, keyboard or touch.">
+<meta property="og:type" content="website">
+<title>Eldoria: The Heart Crystal</title>
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/menu.css">
+<link rel="stylesheet" href="css/hud.css">
+<link rel="stylesheet" href="css/modal.css">
+<link rel="stylesheet" href="css/console.css">
+<link rel="stylesheet" href="css/arena.css">
+<link rel="stylesheet" href="css/responsive.css?v=responsive-20261207e">
+<link rel="stylesheet" href="css/pixel.css">
+</head>
+<body class="onmenu">
+<div id="wrap"><div id="stage">
+<canvas id="cv" width="960" height="540" aria-label="Eldoria game world">Your browser needs HTML Canvas to play Eldoria.</canvas>
+<noscript>This game needs JavaScript enabled. اللعبة تحتاج تفعيل جافاسكريبت.</noscript>
+
+<div id="hud-bar"><button class="hbtn" id="btn-hub" aria-label="Open game menu">☰ Menu</button><button class="hbtn" id="btn-z" aria-label="Zoom">Zoom</button></div>
+<div id="legacy-hud-actions" hidden>  <button class="hbtn" id="btn-pad-tog" title="Toggle Mobile Console Controller">🎮 Pad</button>
+  <button class="hbtn fsb" id="fs" aria-label="Toggle fullscreen" title="Fullscreen"><svg class="e" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><svg class="x" viewBox="0 0 24 24"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg></button>
+</div>
+
+<div id="rpg-modal">
+  <div class="m-head">
+    <div class="tabs" id="m-tabs">
+      <button class="tab on" data-tab="inv">Inventory & Stats</button>
+      <button class="tab" data-tab="forge">Forge & Upgrades</button>
+      <button class="tab" data-tab="skills">Skill Tree</button>
+      <button class="tab" data-tab="map">World Map (10)</button>
+      <button class="tab" data-tab="quests">Quest Journal</button>
+      <button class="tab" data-tab="secrets">Secrets & Feats</button>
+      <button class="tab" data-tab="settings">Audio & Controls</button>
+    </div>
+    <button id="m-close" style="padding:4px 10px;font-size:12px">Close ✕</button>
+  </div>
+  <div class="m-body" id="m-body"></div>
+</div>
+
+<!-- Mobile / Touch Handheld Console Controller -->
+<div id="console-pad">
+  <div class="c-shoulders">
+    <div class="c-sh-group">
+      <button class="c-bumper" id="c-l1" data-skill="1">L1<span class="sub-lbl" id="l1-lbl">Skill 1</span><div class="cd-ov" id="l1-cd"></div></button>
+      <button class="c-bumper" id="c-l2" data-skill="2">L2<span class="sub-lbl" id="l2-lbl">Skill 2</span><div class="cd-ov" id="l2-cd"></div></button>
+    </div>
+    
+    <div class="c-sh-group">
+      <button class="c-bumper" id="c-r1" data-skill="3">R1<span class="sub-lbl" id="r1-lbl">Skill 3</span><div class="cd-ov" id="r1-cd"></div></button>
+      <button class="c-bumper" id="c-r2" data-skill="4">R2<span class="sub-lbl" id="r2-lbl">Skill 4</span><div class="cd-ov" id="r2-cd"></div></button>
+    </div>
+  </div>
+
+  <div class="c-left">
+    <div class="c-presets">
+      <button class="c-preset" id="pr-0" aria-label="Preset 1">1</button>
+      <button class="c-preset" id="pr-1" aria-label="Preset 2">2</button>
+      <button class="c-preset" id="pr-2" aria-label="Preset 3">3</button>
+      <button class="c-preset" id="pr-3" aria-label="Preset 4">4</button>
+    </div>
+    <div id="joy-zone">
+      <div id="joy-ring"></div>
+      <div id="joy-knob"></div>
+    </div>
+  </div>
+
+  <div class="c-center">
+    <button class="c-sys" id="c-select">Select · Map</button>
+    <button class="c-sys" id="c-start">Start · Menu</button>
+  </div>
+
+  <div class="c-right">
+    <div class="c-diamond">
+      <button class="c-face" id="btn-y">Y<small id="y-lbl">Potion</small></button>
+      <button class="c-face" id="btn-x">X<small id="x-lbl">Talk</small></button>
+      <button class="c-face" id="btn-b">B<small>Dash</small></button>
+      <button class="c-face" id="btn-a">A<small>Strike</small></button>
+      <button id="btn-secondary" aria-label="Secondary attack">Alt<small id="secondary-cd">Ready</small></button>
+      <button id="btn-j" aria-label="Jump">Jump</button>
+    </div>
+  </div>
+</div>
+
+<div id="rm-modal"><div class="rm-card">
+  <h2>Rematch Obelisk</h2>
+  <p class="rm-sub">The guardian's echo stirs within the stone. Choose how it returns. Best times are kept.</p>
+  <div class="rm-row" id="rm-row"></div>
+  <button id="rm-cancel">Cancel (Esc)</button>
+</div></div>
+
+<div id="rotate-hint">Rotate device to landscape for best handheld console experience ✕</div>
+
+<div id="menu"><button class="fsb" id="fs2" aria-label="Toggle fullscreen" title="Fullscreen"><svg class="e" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><svg class="x" viewBox="0 0 24 24"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg></button><div class="card">
+  <h1>ELDORIA</h1>
+  <div class="badge-edition">The Heart Crystal · 10-Realm Saga · Ultimate</div>
+  <nav class="title-tabs" aria-label="Start menu"><button type="button" data-title-tab="play" class="active">New adventure</button><button type="button" data-title-tab="saves">Save Slots</button><button type="button" data-title-tab="controls">Controls</button></nav>
+  <div class="title-panel" data-title-panel="play"><p class="sub">Ten crystals once held back an ancient dark. They have vanished, and the Whispering Forest is the first to fall silent. You wake in a quiet camp with no memory. Cross ten distinct realms, restore every crystal, and uncover the truth. Plays on desktop or with the built-in handheld controller.</p>
+  <div class="title-setup"><div class="title-choices"><input id="nm" type="text" maxlength="14" placeholder="Name your hero" value="Traveler">
+  <div class="row">
+    <button class="cls on" data-c="warrior">Warrior<small>High HP · Cleave & Rage</small></button>
+    <button class="cls" data-c="mage">Mage<small>High MP · Elemental Spells</small></button>
+    <button class="cls" data-c="ranger">Ranger<small>Swift · Volley & Poison</small></button>
+  </div>
+  <div class="row" id="genrow">
+    <button class="gen on" data-g="m">Hero<small>Male</small></button>
+    <button class="gen" data-g="f">Heroine<small>Female</small></button>
+  </div>
+  <div class="row" id="difrow" style="margin-top:2px">
+    <button class="dif" data-d="easy">Easy<small>Bright world · gentler foes</small></button>
+    <button class="dif on" data-d="medium">Medium<small>Dim world · scarier bosses</small></button>
+    <button class="dif" data-d="hard">Hard<small>Pitch dark · nightmare bosses</small></button>
+  </div>
+  </div><section class="mode-picker" aria-label="Game mode"><h3>Choose your adventure</h3>
+  <div class="row" role="group" aria-label="Adventure mode">
+    <button type="button" class="mode-card on" data-mode="normal" aria-pressed="true"><b>◆ NORMAL ADVENTURE</b><small>Classic fantasy · swords, bows & magic<br>No guns, tank or blood</small><strong class="mode-status">✓ SELECTED</strong></button>
+    <button type="button" class="mode-card insane-card" data-mode="insane" aria-pressed="false"><b>☠ INSANE MODE</b><small>Fantasy + firearms & secret tank<br>Optional stylized blood</small><strong class="mode-status">SELECT</strong></button>
+  </div><p class="mode-help">Mode is saved with your hero. Difficulty above is separate.</p>
+  <select id="game-mode" hidden aria-label="Game mode"><option value="normal">Normal Adventure</option><option value="insane">Insane Mode</option></select></section></div>
+  <button type="button" id="arena-btn">⚔ ARENA · PvP<small>Duel a friend: another phone online, or 2 controllers on one PC</small></button>
+  <button type="button" class="big" onclick="location.href='ffa.html'">Online Arena · rooms and teams</button>
+  <button class="big" id="go">Begin Normal Adventure</button>
+  </div><div class="title-panel" data-title-panel="saves" hidden><div id="slots"></div></div>
+  <div class="title-panel" data-title-panel="controls" hidden>
+  <p class="help"><b>Gamepad:</b> plug in any controller — left stick move, right stick aim, A strike, B dash, X talk, Y potion, shoulders skills<br><b>Handheld pad:</b> left stick move · A strike · B dash · X talk · Y potion · L1/L2/R1/R2 skills · Jump button · Alt secondary attack · Zoom up top · 1-4 chips load presets. On compact portrait, use the Menu hub for Map and menus.<br><b>Desktop:</b> WASD/Arrows move · Left click/X strike · Right click secondary (2s cooldown, mana cost) · Space jump · 1-4 skills · 6-9 presets · Shift dash · E talk · Q potion<br>I gear · U forge · K skills · N map · J quests · G secrets · O settings · Esc menu · progress saves automatically</p>
+</div></div></div>
+</div></div>
+<script src="js/server-url.js"></script>
+<script src="js/ui/pixel-font.js"></script>
+<script src="js/config.js"></script>
+<script src="js/data/enemies.js"></script>
+<script src="js/data/bosses.js"></script>
+<script src="js/data/regions.js"></script>
+<script src="js/data/weapons.js?v=auto-fire-20261207"></script>
+<script src="js/data/armor.js"></script>
+<script src="js/data/skills.js"></script>
+<script src="js/data/secrets.js"></script>
+<script src="js/data/achievements.js"></script>
+<script src="js/data/layouts.js"></script>
+<script src="js/core/state.js"></script>
+<script src="js/core/audio.js"></script>
+<script src="js/core/language-content.js?v=auto-fire-20261207"></script>
+<script src="js/core/language.js?v=responsive-help-20261207a"></script>
+<script src="js/core/helpers.js"></script>
+<script src="js/core/world.js"></script>
+<script src="js/core/exploration.js"></script>
+<script src="js/core/ground.js"></script>
+<script src="js/core/player.js"></script>
+<script src="js/core/save.js"></script>
+<script src="js/game/entities.js"></script>
+<script src="js/game/cinematics.js"></script>
+<script src="js/game/quests.js"></script>
+<script src="js/game/insane.js"></script>
+<script src="js/game/castle.js"></script>
+<script src="js/game/wildlife.js"></script>
+<script src="js/game/events.js"></script>
+<script src="js/game/secrets.js"></script>
+<script src="js/game/combat.js"></script>
+<script src="js/game/boss-ai.js"></script>
+<script src="js/game/update.js?v=auto-fire-20261207"></script>
+<script src="js/game/ai.js"></script>
+<script src="js/game/drops-aim.js"></script>
+<script src="js/render/world.js"></script>
+<script src="js/render/characters.js"></script>
+<script src="js/render/main.js"></script>
+<script src="js/render/polish.js"></script>
+<script src="js/render/pixel-engine.js"></script>
+<script src="js/render/pixel-sprites-enemies.js"></script>
+<script src="js/render/pixel-sprites-bosses.js"></script>
+<script src="js/render/pixel-sprites-hero.js"></script>
+<script src="js/render/pixel-render.js"></script>
+<script src="js/ui/viewport.js?v=responsive-20261207b"></script>
+<script src="js/render/pixel-world.js"></script>
+<script src="js/render/ending.js"></script>
+<script src="js/ui/menus.js?v=auto-fire-20261207"></script>
+<script src="js/ui/interaction.js"></script>
+<script src="js/ui/controls.js?v=auto-fire-20261207"></script>
+<script src="js/ui/waypoints.js"></script>
+<script src="js/ui/input.js?v=auto-fire-20261207"></script>
+<script src="js/ui/fullscreen.js"></script>
+<script src="js/ui/gamepad.js"></script>
+<script src="js/ui/tutorial.js"></script>
+<script src="js/ui/rematch.js"></script>
+<script src="js/ui/touch-pad.js"></script>
+<script src="js/game/enhance.js"></script>
+<script src="js/core/arabic-extra.js"></script>
+<script src="js/arena/sim.js"></script>
+<script src="js/arena/arena.js"></script>
+<script>initLanguage();initTitleLayout();</script>
+<script src="js/ui/music.js"></script>
+<script src="js/ui/menu-scene.js"></script>
+<script src="js/ui/pixel-intro.js"></script>
+</body>
+</html>
